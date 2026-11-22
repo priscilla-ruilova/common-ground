@@ -8,7 +8,11 @@
               <a href="/logout" class="col-3 btn btn-primary">Logout</a>
           </div>
           <div class="mt-5">
-            <h2>Add a post</h2>
+            <h2>Land Security Tracker</h2>
+            <p>Use this <span>Land Secuirty Tracker</span> to periodically check if any parcels you steward are being sent to sheriff sale.</p> 
+              
+            <p>When you share the address and OPA number, the tracker will check the <a href="https://www.bid4assets.com/philataxsales">bid4assets website</a> and share the risk level. If a parcel is planned for auction, the auction information will populate below.</p>
+            
             <form action="/post/createPost" enctype="multipart/form-data" method="POST">
               <!-- The above enctype allows multer to work which handles the image uploading!  -->
               <div class="mb-3">

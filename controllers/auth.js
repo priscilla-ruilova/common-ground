@@ -1,7 +1,17 @@
 const passport = require("passport");
 const validator = require("validator");
 const User = require("../models/User");
+const fs = require ("fs");
 
+//helper function for creating invite codes
+ function generateCode(length) {
+    const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let retVal = "";
+    for (let i = 0, n = charset.length; i < length; ++i) {
+      retVal += charset.charAt(Math.floor(Math.random() * n)).toUpperCase();
+    }
+      return retVal;
+  }
 exports.getLogin = (req, res) => {
   if (req.user) {
     return res.redirect("/profile");
@@ -73,9 +83,9 @@ exports.postSignup = (req, res, next) => {
     validationErrors.push({
       msg: "Password must be at least 8 characters long",
     });
-  if (req.body.password !== req.body.confirmPassword)
+  if (req.body.password !== req.body.confirmPassword){
     validationErrors.push({ msg: "Passwords do not match" });
-
+  }
   if (validationErrors.length) {
     req.flash("errors", validationErrors);
     return res.redirect("../signup");
@@ -88,8 +98,8 @@ exports.postSignup = (req, res, next) => {
     userName: req.body.userName,
     email: req.body.email,
     password: req.body.password,
+    inviteCode: generateCode(6)
   });
-
   User.findOne(
     { $or: [{ email: req.body.email }, { userName: req.body.userName }] },
     (err, existingUser) => {
