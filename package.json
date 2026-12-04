@@ -4,7 +4,7 @@
   "description": "Land security & resource app for urban farmers",
   "main": "server.js",
   "scripts": {
-    "start": "nodemon server.js",
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Priscilla Ruilova",
