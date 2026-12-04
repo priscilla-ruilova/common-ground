@@ -1,5 +1,7 @@
+//Use .env file in config folder
+require("dotenv").config({ path: "./config/.env" });
+
 const express = require("express");
-const app = express();
 const path = require("path");
 const mongoose = require("mongoose");
 const passport = require("passport");
@@ -14,26 +16,21 @@ const mainRoutes = require("./routes/main");
 const postRoutes = require("./routes/posts");
 const commentRoutes = require("./routes/comments");
 const parcelRoutes = require("./routes/parcels");
-// const scraperRoutes = require("./routes/scraper");
 
 const { Firecrawl } = require("firecrawl");
 const firecrawl = new Firecrawl();
 
-//Use .env file in config folder
-require("dotenv").config({ path: "./config/.env" });
+const app = express();
 
 // Passport config
 require("./config/passport")(passport);
-
-//Connect To Database
-connectDB();
 
 //Using EJS for views
 app.set("view engine", "ejs");
 
 //Static Folder
-app.use(express.static("public"));
-app.use(express.static(path.join(__dirname, 'public')));
+// app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 //Body Parsing
 app.use(express.urlencoded({ extended: true }));
@@ -69,6 +66,6 @@ app.use("/comment", commentRoutes);
 app.use("/parcel", parcelRoutes); // Parcel ADDITION BUT HOW TO CONNECT?
 
 //Server Running
-app.listen(process.env.PORT || 4000, () => {
-  console.log("Server is running, you better catch it!");
+app.listen(process.env.PORT || 2121, () => {
+  console.log(`Server is running on ${process.env.PORT}, you better catch it!`);
 });
