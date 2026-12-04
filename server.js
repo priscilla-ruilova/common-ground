@@ -69,6 +69,6 @@ app.use("/comment", commentRoutes);
 app.use("/parcel", parcelRoutes); // Parcel ADDITION BUT HOW TO CONNECT?
 
 //Server Running
-app.listen(process.env.PORT || 2121, () => {
+app.listen(process.env.PORT || 4000, () => {
   console.log("Server is running, you better catch it!");
 });
