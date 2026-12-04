@@ -5,7 +5,17 @@ const UserSchema = new mongoose.Schema({
   userName: { type: String, unique: true },
   email: { type: String, unique: true, lowercase: true, trim: true},
   password: String,
-  inviteCode: { type: String, unique: true, }
+  inviteCode: { type: String, unique: true, },
+  // invitedBy: [{
+  //   user1: {
+  //     type: mongoose.Schema.Types.ObjectId,
+  //     ref: "User",
+  //   },
+  //   user2: {
+  //     type: mongoose.Schema.Types.ObjectId,
+  //     ref: "User",
+  //   },
+  // }]
 });
 // Password hash middleware.
 

@@ -1,19 +1,35 @@
 const express = require("express");
-const path = require("path");
 const router = express.Router();
 const authController = require("../controllers/auth");
 const homeController = require("../controllers/home");
 const postsController = require("../controllers/posts");
+const parcelsController = require("../controllers/parcels") //PARCELS CONTROLLER ATIONS 
+
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
-//Main Routes - simplified for now
+//Index or landing page 
 router.get("/", homeController.getIndex);
-router.get("/profile", ensureAuth, postsController.getProfile); 
-router.get("/feed", ensureAuth, postsController.getFeed); // means can only see feed if logged in!
-router.get("/", authController.getLogin);
+
+//landing page is also login page
 router.post("/", authController.postLogin);
-router.get("/logout", authController.logout);
+
+//Sign-up 
 router.get("/signup", authController.getSignup);
 router.post("/signup", authController.postSignup);
+
+//Getting profile
+router.get("/profile", ensureAuth, parcelsController.getProfile)
+
+//finding parcel from Mongodb
+// router.get("/parcel", parcelsController.getParcel); 
+
+//Keeping for now 
+router.get("/feed", ensureAuth, postsController.getFeed); // means can only see feed if logged in!
+
+//Logout 
+router.get("/logout", authController.logout);
+
+//firecrawlScrape
+// router.get("/scrape", ensureAuth, parcelsController.parcelDataScrape)
 
 module.exports = router;

@@ -350,3 +350,115 @@ SIGN-UP PAGE
     border-radius: 3px;
     cursor: pointer;
 }
+/* 
+=================================================================================================================
+PROFILE PAGE
+=================================================================================================================
+*/
+strong{
+    color: #1C3B2B;
+    font-weight: bold;
+}
+.logout{
+    color:#1C3B2B;
+}
+.logout:hover{
+    color:#799283
+}
+.profileContainer{
+    display: flex;
+    flex-direction: column;
+    margin: 1rem;
+}
+.userLoginInfo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.landSecurityTracker{
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    justify-content: flex-start;
+}
+.trackerBtnContainer{
+    display: flex;
+    flex-direction: row;
+    gap: 4rem;
+}
+.formsGalore{
+    border: 3px solid #1C3B2B; 
+    text-align: left;
+    width: 90%;
+    max-width: 700px;
+    margin: 1.5rem auto; 
+    font-size: 1.2rem;
+    padding: 0.6rem;
+}
+.form-label {
+    color: #1B4332;
+    font-family: 'Inter', sans-serif;
+    font-weight: bold;
+    font-size: clamp(1rem, 2.5vw, 1.2rem); /* I googled this and it helps scale smoothly between 1rem (mobile) and 1.2rem (desktop) */
+    margin: 1rem auto 0.5rem auto; /* Aligns left edge with the input */
+    display: block;
+}
+.form-input {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    font-size: 18px;
+    width: 100%;
+    height: fit-content; 
+    border: none;
+    background-color: rgb(255, 255, 255);
+    margin: 0 auto;
+    padding: clamp(0.5rem, 1.2vw, 0.75rem) clamp(1rem, 3vw, 2rem);/*  I googled this to help scale smoothing => Fluid padding: smaller on mobile, larger on desktop */
+    border-radius: 0.25rem;
+    display: block;
+    border-bottom: 0.3rem solid transparent;
+}
+.trackerBtn{
+/* margin-top: 1.2em;
+  margin-bottom: 2em; */
+  width: 90%; /*almsot full width for easy tapping on mobile */
+  max-width: 600px;
+  background-color: #1C3B2B;
+  margin: 1.5rem auto 2rem auto; 
+  display: block;
+  color: white;
+  border: none;
+  padding: 0.85em 1.5em; /* Googled this. It's easier to click on mobile */
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.parcelSearchBtns{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    
+    /* padding: 1rem; */
+    input {
+        flex-grow: 2;
+        margin: 1rem 0;
+    };
+    button {
+        width: auto;
+        max-width: auto;
+    }
+} 
+table{
+    background-color:#E2EAE0;
+    border: 2px solid #1C3B2B; 
+    margin: 2rem auto;
+    font-family: Arial;
+    width: 75%;
+}
+th{
+  padding: 0.6rem 1.5rem;
+  border: 1px solid #1C3B2B;
+  color: rgb(0, 0, 0);
+}

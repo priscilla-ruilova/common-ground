@@ -90,6 +90,16 @@ exports.postSignup = (req, res, next) => {
     req.flash("errors", validationErrors);
     return res.redirect("../signup");
   }
+  //new invite code block
+  // const inviteCode1 = await User.findOne({user: req.body.id})
+  // const inviteCode2 = 
+  // if (!inviteCode1 || !inviteCode2) {
+  //   validationErrors.push({msg: "You are missing one invite code."})
+  // }
+  // if(inviteCode1 === inviteCode2) {
+  //    validationErrors.push({msg: "You shared the same invite code twice. You need two UNIQUE invite codes."})
+  // }
+  ///new invite code block
   req.body.email = validator.normalizeEmail(req.body.email, {
     gmail_remove_dots: false,
   });

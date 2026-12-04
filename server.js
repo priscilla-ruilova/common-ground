@@ -8,10 +8,16 @@ const MongoStore = require("connect-mongo")(session);
 const methodOverride = require("method-override"); //this helps us change form methods to put!
 const flash = require("express-flash");
 const logger = require("morgan");
+
 const connectDB = require("./config/database");
 const mainRoutes = require("./routes/main");
 const postRoutes = require("./routes/posts");
 const commentRoutes = require("./routes/comments");
+const parcelRoutes = require("./routes/parcels");
+// const scraperRoutes = require("./routes/scraper");
+
+const { Firecrawl } = require("firecrawl");
+const firecrawl = new Firecrawl();
 
 //Use .env file in config folder
 require("dotenv").config({ path: "./config/.env" });
@@ -60,6 +66,7 @@ app.use(flash());
 app.use("/", mainRoutes);
 app.use("/post", postRoutes);
 app.use("/comment", commentRoutes);
+app.use("/parcel", parcelRoutes); // Parcel ADDITION BUT HOW TO CONNECT?
 
 //Server Running
 app.listen(process.env.PORT || 2121, () => {
