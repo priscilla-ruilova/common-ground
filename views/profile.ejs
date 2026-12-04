@@ -1,51 +1,166 @@
 <%- include('partials/header') -%>
-<div class="container">
-  <div class="row mt-5">
-      <div class="col-6">
-          <div>
-              <p><strong>User Name</strong>: <%= user.userName %></p>
-              <p><strong>Email</strong>: <%= user.email %></p>
-              <a href="/logout" class="col-3 btn btn-primary">Logout</a>
-          </div>
-          <div class="mt-5">
-            <h2>Land Security Tracker</h2>
-            <p>Use this <span>Land Secuirty Tracker</span> to periodically check if any parcels you steward are being sent to sheriff sale.</p> 
-              
-            <p>When you share the address and OPA number, the tracker will check the <a href="https://www.bid4assets.com/philataxsales">bid4assets website</a> and share the risk level. If a parcel is planned for auction, the auction information will populate below.</p>
-            
-            <form action="/post/createPost" enctype="multipart/form-data" method="POST">
-              <!-- The above enctype allows multer to work which handles the image uploading!  -->
-              <div class="mb-3">
-                  <label for="title" class="form-label">Title</label>
-                  <input type="text" class="form-control" id="title" name="title">
-              </div>
-              <div class="mb-3">
-                <label for="caption" class="form-label">Caption</label>
-                <textarea class="form-control" id="caption" name="caption"></textarea>
-              </div>
-              <div class="mb-3">
-                <label for="imgUpload" class="form-label">Image</label>
-                <input type="file" class="form-control" id="imageUpload" name="file">
-              </div>
-              <button type="submit" class="btn btn-primary" value="Upload">Submit</button>
-            </form>
-          </div>
-      </div>
-      <div class="col-6">
-        <ul class="row list-unstyled">
-        <% for(var i=0; i<posts.length; i++) {%>
-          <li class="col-6 justify-content-between mt-5">
-            <a href="/post/<%= posts[i]._id%>">
-              <img class="img-fluid" src="<%= posts[i].image%>">
-            </a>
-          </li>
-        <% } %>
-        </ul>
-        <div class="row justify-content-center mt-5">
-          <a class="btn btn-primary" href="/feed">Return to Feed</a>
-        </div>  
-      </div>  
-    </div>
-  </div>
-</div>
+<section class = "profileContainer">
+  <section class = "userLoginInfo">       
+    <section>
+      <p><strong>User Name</strong>: <%= user.userName %></p>
+      <p><strong>Email</strong>: <%= user.email %></p>
+    </section>   
+    <a href="/logout" class="logout">Logout</a>
+  </section>
+  <section class = "parcelSearchInfo">
+    <section class = "parcelSearchIntro">
+      <h2>Land Security Tracker Instructions</h2>
+      <p>Use this <span>Land Security Tracker</span> to periodically check if any parcels you steward are being sent to sheriff sale.</p> 
+      <p>Type the address <strong>or</strong> OPA number below and click submit. The tracker will check the <a href="https://www.bid4assets.com/philataxsales">bid4assets website</a> and share the risk level and any upcoming sales dates. If a parcel is planned for auction, the auction information will populate below.</p>
+    </section>
+    <section class="landSecurityTracker">
+      <!-- <section class ="trackerBtnContainer">
+        <button class="trackerBtn">Search</button>
+        <button class="trackerBtn">Add to tracker</button>
+      </section> -->
+      <form class="formsGalore" action="/parcel/getParcel" method="GET">              
+        <section class="mb-3">
+          <label for="parcelSearch" class="form-label">Parcel Search:</label>
+          <section class="parcelSearchBtns">
+            <input type="text" class="form-input" id="parcelSearch" name="parcelSearch" placeholder = "OPA number or address">
+            <button type="submit" class="trackerBtn" value="submit">Submit</button>
+          </section>
+        </section>
+        <!-- IF NUMBER then OPA, if STRING, address -->
+       
+      </form>
+     <% if(typeof parcels !== "undefined"){ %>
+      <table>
+          <thead>
+            <tr>
+              <th>OPA Number</th>
+              <th>Address</th>
+              <th>Sale Date</th>
+              <th>Current Bid</th>
+              <th>Risk Level</th>
+              <th>Save to Tracker</th>
+            </tr>
+          </thead>
+          <% if(!parcels.length){ %>             
+          <tbody>
+            <tr>
+              <td></td>
+              <td></td>
+              <td>No upcoming sale for parcel.</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+          <% } function addMonthsUTC(isoString, months) {
+             const date = new Date(isoString);
+             const originalDay = date.getUTCDate();         
+
+             date.setUTCMonth(date.getUTCMonth() + months);         
+
+             if (date.getUTCDate() !== originalDay) {
+               date.setUTCDate(0);
+             }      
+
+             return date.toISOString();          
+          }%> 
+          <tbody>
+            <% parcels.forEach((parcel) => { 
+              let fiveMonths = addMonthsUTC(parcel.salesDate, 5) 
+              let threeMonths = addMonthsUTC(parcel.salesDate, 3)
+              let oneMonth = addMonthsUTC(parcel.salesDate, 1) %>
+            <tr>
+              <td><%=parcel.opaNumber %></td>
+              <td><%=parcel.address %></td>
+              <td><%=parcel.salesDate %></td>
+              <td><%=parcel.currentBid %></td>
+             <% if(parcel.salesDate >= fiveMonths){ %>
+                <td>Deferred Risk</td>
+             <% } else if(parcel.salesDate >= threeMonths && parcel.salesDate <= fiveMonths){ %>
+                <td>Imminent Risk</td>
+             <% } else if(parcel.salesDate >= oneMonth && parcel.salesDate <= threeMonths){ %>
+                <td>Immediate Risk</td>
+             <% } else { %>
+                <td>Immediate Risk</td>
+             <% } %>                
+                <td>
+                  <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
+                    <button type="submit" class="trackerBtn">Save</button>
+                  </form>
+                </td>
+            </tr>
+            <% }) %>
+          </tbody>
+      </table>
+    <% } %>
+   </section>
+  </section>
+      
+  <section class="mySavedParcelsContainer">
+    <h2>My Saved Parcels</h2>
+      <% if(typeof savedParcels !== "undefined"){ %>
+      <table>
+          <thead>
+            <tr>
+              <th>OPA Number</th>
+              <th>Address</th>
+              <th>Sale Date</th>
+              <th>Current Bid</th>
+              <th>Risk Level</th>
+              <th>Save to Tracker</th>
+            </tr>
+          </thead>
+          <% if(!savedParcels.length){ %>             
+          <tbody>
+            <tr>
+              <td></td>
+              <td></td>
+              <td>No upcoming sale for parcel.</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+          <% } function addMonthsUTC(isoString, months) {
+             const date = new Date(isoString);
+             const originalDay = date.getUTCDate();         
+
+             date.setUTCMonth(date.getUTCMonth() + months);         
+
+             if (date.getUTCDate() !== originalDay) {
+               date.setUTCDate(0);
+             }      
+
+             return date.toISOString();          
+          }%> 
+          <tbody>
+            <% savedParcels.forEach(({ParsedParcel: parcel}) => { 
+              let fiveMonths = addMonthsUTC(parcel.salesDate, 5) 
+              let threeMonths = addMonthsUTC(parcel.salesDate, 3)
+              let oneMonth = addMonthsUTC(parcel.salesDate, 1) %>
+            <tr>
+              <td><%=parcel.opaNumber %></td>
+              <td><%=parcel.address %></td>
+              <td><%=parcel.salesDate %></td>
+              <td><%=parcel.currentBid %></td>
+             <% if(parcel.salesDate >= fiveMonths){ %>
+                <td>Deferred Risk</td>
+             <% } else if(parcel.salesDate >= threeMonths && parcel.salesDate <= fiveMonths){ %>
+                <td>Imminent Risk</td>
+             <% } else if(parcel.salesDate >= oneMonth && parcel.salesDate <= threeMonths){ %>
+                <td>Immediate Risk</td>
+             <% } else { %>
+                <td>Immediate Risk</td>
+             <% } %>                
+                <td>
+                  <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
+                    <button type="submit" class="trackerBtn">Remove</button>
+                  </form>
+                </td>
+            </tr>
+            <% }) %>
+          </tbody>
+      </table>
+    <% } %>
+  </section>
+
+</section>
 <%- include('partials/footer') -%>

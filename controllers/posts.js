@@ -1,17 +1,17 @@
 const cloudinary = require("../middleware/cloudinary");
 const Post = require("../models/Post");
-const Comment = require("../models/comment");
+const Comment = require("../models/Comment");
 
 module.exports = {
-  getProfile: async (req, res) => {
-    try {
-      const posts = await Post.find({ user: req.user.id }).lean(); //go to post collections and find a document with logged in user property of id. Here you can find all the logged in user's posts. Only their posts.
-      res.render("profile.ejs", { posts: posts, user: req.user }); 
-    } catch (err) {
-      console.log(err);
-      res.redirect("/");
-    }
-  },
+  // getProfile: async (req, res) => {
+  //   try {
+  //     const posts = await Post.find({ user: req.user.id }).lean(); //go to post collections and find a document with logged in user property of id. Here you can find all the logged in user's posts. Only their posts.
+  //     res.render("profile.ejs", { posts: posts, user: req.user }); 
+  //   } catch (err) {
+  //     console.log(err);
+  //     res.redirect("/");
+  //   }
+  // },
   getFeed: async (req, res) => {
     try {
       const posts = await Post.find().sort({ createdAt: "desc" }).lean(); //we'll find all posts and sort them by time they were created at in descending order; got to our db, find posts collection, sort ALL posts, pass it to the ejs 
