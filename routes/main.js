@@ -9,6 +9,9 @@ const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
 //Index or landing page 
 router.get("/", homeController.getIndex);
+//About Page 
+router.get("/about", homeController.getAbout);
+
 
 //landing page is also login page
 router.post("/", authController.postLogin);
@@ -24,7 +27,8 @@ router.get("/profile", ensureAuth, parcelsController.getProfile)
 // router.get("/parcel", parcelsController.getParcel); 
 
 //Keeping for now 
-router.get("/community", ensureAuth, postsController.getCommunity); // means can only see feed if logged in!
+router.get("/community", ensureAuth, postsController.getCommunityFeed); // means can only see feed if logged in!
+
 
 //Logout 
 router.get("/logout", authController.logout);
