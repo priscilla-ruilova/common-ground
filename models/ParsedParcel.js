@@ -34,6 +34,9 @@ const ParsedParcelSchema = new mongoose.Schema({
 }
 );
 
-
+//getters
+ParsedParcelSchema.virtual('displayDate').get(function () { //needs to be displayDate to work (idk why) this is a getter function
+  return this.salesDate.toLocaleDateString('en-US', { timeZone: 'UTC' });
+});
 
 module.exports = mongoose.model("ParsedParcel", ParsedParcelSchema);

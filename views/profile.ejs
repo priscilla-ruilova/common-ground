@@ -5,15 +5,20 @@
     <section>
       <p><strong>User Name</strong>: <%= user.userName %></p>
       <p><strong>Email</strong>: <%= user.email %></p>
-    </section>   
-    <a href="/logout" class="logout">Logout</a>
+      <p><strong>Invite Code</strong>: <%= user.inviteCode %></p>
+    </section>  
+    <section class="profileRight">
+      <a href="/logout" class="logout">Logout</a>
+      <section class="communityBoxContainer">
+        <section class="communityLinkBox">
+          <a class="communityLink" href="/community">Visit Community</a>
+        </section> 
+      </section>
+    </section> 
+    
   </section>
 
-  <section class="communityBoxContainer">
-    <section class="communityLinkBox">
-      <a class="communityLink" href="/community">Visit Community</a>
-    </section> 
-  </section>
+ 
 
   <section class = "parcelSearchInfo">
     <section class = "parcelSearchIntro">
@@ -21,23 +26,23 @@
       <p>Use this <span>Land Security Tracker</span> to periodically check if any parcels you steward are being sent to sheriff sale.</p> 
       <p>Type the address <strong>or</strong> OPA number below and click submit. The tracker will check the <a href="https://www.bid4assets.com/philataxsales">bid4assets website</a> and share the risk level and any upcoming sales dates. If a parcel is planned for auction, the auction information will populate below.</p>
     </section>
-    <section class="landSecurityTracker">
-      <!-- <section class ="trackerBtnContainer">
-        <button class="trackerBtn">Search</button>
-        <button class="trackerBtn">Add to tracker</button>
-      </section> -->
+
+    <!-- the below ARIA would be helpful to further explore in js. (aria-busy for when content is still being modified or updated like the table data) -->
+    <section class="landSecurityTracker"> 
       <form class="formsGalore" action="/parcel/getParcel" method="GET">              
         <section class="mb-3">
           <label for="parcelSearch" class="form-label">Parcel Search:</label>
+          <span class=focus-border></span>
           <section class="parcelSearchBtns">
             <input type="text" class="form-input" id="parcelSearch" name="parcelSearch" placeholder = "OPA number or address">
             <button type="submit" class="trackerBtn" value="submit">Submit</button>
           </section>
         </section>
         <!-- IF NUMBER then OPA, if STRING, address -->
-       
       </form>
+
      <% if(typeof parcels !== "undefined"){ %>
+      <section aria-live="polite">
       <table>
           <thead>
             <tr>
@@ -52,49 +57,52 @@
           <% if(!parcels.length){ %>             
           <tbody>
             <tr>
-              <td></td>
-              <td></td>
-              <td>No upcoming sale for parcel.</td>
-              <td></td>
-              <td></td>
+              <td colspan="6" class="emptyParcels">No upcoming sale for parcel.</td>
             </tr>
           </tbody>    
-         <% }%> 
+         <% } else {%> 
           <tbody>
             <% parcels.forEach((parcel) => { 
 
-              const today = new Date()
-              const saleDate = new Date(parcel.salesDate)
+              const today = new Date();
+              const saleDate = parcel.salesDate ? new Date(parcel.salesDate) : null;
 
               const timeDifference = saleDate - today
 
-              const datesRemaining = Math.ceil(timeDifference/(1000 * 60 * 60 * 24));
-              console.log(parcel.salesDate);
-              console.log(parcel.salesDate instanceof Date);
+              const daysRemaining = saleDate ? Math.ceil(timeDifference/(1000 * 60 * 60 * 24)) : null;
+              
+              let riskLabel, riskClass;
+              if (daysRemaining === null || Number.isNaN(daysRemaining)) {
+                 riskLabel = "No sale date";     riskClass = "status-unknown";
+               } else if (daysRemaining > 150) {
+                 riskLabel = "Deferred Risk";    riskClass = "status-deferred";
+               } else if (daysRemaining > 90) {
+                 riskLabel = "Imminent Risk";    riskClass = "status-imminent";
+               } else if (daysRemaining > 0) {
+                 riskLabel = "Immediate Risk";   riskClass = "status-immediate";
+               } else {
+                 riskLabel = "Sale date has passed"; riskClass = "status-passed";
+               }
               %>
             <tr>
-              <td><%=parcel.opaNumber %></td>
-              <td><%=parcel.address %></td>
-              <td><%=parcel.salesDate %></td>
-              <td><%=parcel.currentBid %></td>
-             <% if(datesRemaining > 150){ %>
-                <td>Deferred Risk</td>
-             <% } else if(datesRemaining > 90){ %>
-                <td>Imminent Risk</td>
-             <% } else if(datesRemaining > 0){ %>
-                <td>Immediate Risk</td>
-             <% } else { %>
-                <td>Sale Date has passed</td>
-             <% } %>         
-                <td>
-                  <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
-                    <button type="submit" class="trackerBtn">Save</button>
-                  </form>
-                </td>
+              <td data-label="OPA Number"><%=parcel.opaNumber %></td>
+              <td data-label="Address"><%=parcel.address %></td>
+              <td data-label="Sale Date" class="col-date"><%=parcel.displayDate %></td>
+              <td data-label="Current Bid"><%=parcel.currentBid %></td>
+              <td data-label="Risk Level" class="col-status">
+                <span class="<%=riskClass %>"><%= riskLabel %></span>
+              </td>
+              <td data-label="Save to Tracker" class="col-actions">
+                <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
+                  <button type="submit" class="trackerBtn">Save</button>
+                </form>
+              </td>
             </tr>
           <% }) %>
           </tbody>
+      <% } %>
       </table>
+      </section>
     <% } %>
    </section>
   </section>
@@ -110,55 +118,60 @@
               <th>Sale Date</th>
               <th>Current Bid</th>
               <th>Risk Level</th>
-              <th>Save to Tracker</th>
+              <th>Remove</th>
             </tr>
           </thead>
           <% if(!savedParcels.length){ %>             
           <tbody>
             <tr>
-              <td></td>
-              <td></td>
-              <td>No upcoming sale for parcel.</td>
-              <td></td>
-              <td></td>
+              <td colspan="6" class="emptyParcels">No upcoming sale for parcel.</td>
             </tr>
           </tbody>
-         <% }%>
+         <% } else { %>
           <tbody>
-            <% savedParcels.forEach(({ParsedParcel: parcel}) => { 
-              const today = new Date()
-              const saleDate = new Date(parcel.salesDate)
+            <% savedParcels.forEach((saved) => { 
+              const parcel = saved.ParsedParcel;
+              const today = new Date();
+              const saleDate = parcel.salesDate ? new Date(parcel.salesDate) : null;
 
               const timeDifference = saleDate - today
 
-              const datesRemaining = Math.ceil(timeDifference/(1000 * 60 * 60 * 24));
-            
+              const daysRemaining = saleDate ? Math.ceil(timeDifference/(1000 * 60 * 60 * 24)) : null;
+              
+              let riskLabel, riskClass;
+              if (daysRemaining === null || Number.isNaN(daysRemaining)) {
+                 riskLabel = "No sale date";     riskClass = "status-unknown";
+               } else if (daysRemaining > 150) {
+                 riskLabel = "Deferred Risk";    riskClass = "status-deferred";
+               } else if (daysRemaining > 90) {
+                 riskLabel = "Imminent Risk";    riskClass = "status-imminent";
+               } else if (daysRemaining > 0) {
+                 riskLabel = "Immediate Risk";   riskClass = "status-immediate";
+               } else {
+                 riskLabel = "Sale date has passed"; riskClass = "status-passed";
+               }
               %>
             <tr>
-            <td><%=parcel.opaNumber %></td>
-              <td><%=parcel.address %></td>
-              <td><%=parcel.salesDate %></td>
-              <td><%=parcel.currentBid %></td>
-             <% if(datesRemaining > 150){ %>
-                <td>Deferred Risk</td>
-             <% } else if(datesRemaining > 90){ %>
-                <td>Imminent Risk</td>
-             <% } else if(datesRemaining > 0) { %>
-                <td>Immediate Risk</td>
-             <% } else { %>
-                <td>Sale Date has passed</td>
-             <% } %>              
-                <td>
-                  <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
-                    <button type="submit" class="trackerBtn">Remove</button>
-                  </form>
-                </td>
+              <td data-label="OPA Number"><%=parcel.opaNumber %></td>
+              <td data-label="Address"><%=parcel.address %></td>
+              <td data-label="Sale Date" class="col-date"><%=parcel.displayDate %></td>
+              <td data-label="Current Bid"><%=parcel.currentBid %></td>
+              <td data-label="Risk Level" class="col-status">
+                <span class="<%=riskClass %>"><%= riskLabel %></span>
+              </td>
+              <td data-label="Remove" class="col-actions">
+                <form action="/parcel/deleteParcel/<%=saved._id%>?_method=DELETE"
+                method="POST">
+                  <button type="submit" class="trackerBtn">Remove</button>
+                </form>
+              </td>
             </tr>
             <% }) %>
           </tbody>
           <% } %>
-      </table>
+      </table> 
+      <% } %>
   </section>
-
 </section>
 <%- include('partials/footer') -%>
+
