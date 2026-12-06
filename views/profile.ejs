@@ -1,4 +1,38 @@
-<%- include('partials/header') -%>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Common Ground</title>
+  <link rel="icon" type="image/jpg" sizes="32x32" href="/public/imgs/plantSmall.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+    crossorigin="anonymous" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Titan+One&family=Unkempt:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header class="header-outer">
+    <div class="header-inner responsive-wrapper">
+      <div class="header-logo">
+        <img src="/imgs/plant.jpg" />
+        <span><a href="/profile">Common Ground</a></span>
+      </div>
+      <nav class="header-navigation">
+        <a href="/profile">Profile</a>
+        <a href="/about">About</a>
+        <a href="/explore">Explore</a>
+        <a href="/community">Community</a>
+        <button>Menu</button>
+      </nav>
+    </div>
+  </header>
+
 <section class = "profileContainer">
   <section class = "userLoginInfo">       
     <section>
@@ -7,6 +41,13 @@
     </section>   
     <a href="/logout" class="logout">Logout</a>
   </section>
+  
+  <section class="communityBoxContainer">
+    <section class="communityLinkBox">
+      <a class="communityLink" href="/community">Visit Community</a>
+    </section> 
+  </section>
+
   <section class = "parcelSearchInfo">
     <section class = "parcelSearchIntro">
       <h2>Land Security Tracker Instructions</h2>
@@ -50,45 +91,41 @@
               <td></td>
               <td></td>
             </tr>
-          </tbody>
-          <% } function addMonthsUTC(isoString, months) {
-             const date = new Date(isoString);
-             const originalDay = date.getUTCDate();         
-
-             date.setUTCMonth(date.getUTCMonth() + months);         
-
-             if (date.getUTCDate() !== originalDay) {
-               date.setUTCDate(0);
-             }      
-
-             return date.toISOString();          
-          }%> 
+          </tbody>    
+         <% }%> 
           <tbody>
             <% parcels.forEach((parcel) => { 
-              let fiveMonths = addMonthsUTC(parcel.salesDate, 5) 
-              let threeMonths = addMonthsUTC(parcel.salesDate, 3)
-              let oneMonth = addMonthsUTC(parcel.salesDate, 1) %>
+
+              const today = new Date()
+              const saleDate = new Date(parcel.salesDate)
+
+              const timeDifference = saleDate - today
+
+              const datesRemaining = Math.ceil(timeDifference/(1000 * 60 * 60 * 24));
+              console.log(parcel.salesDate);
+              console.log(parcel.salesDate instanceof Date);
+              %>
             <tr>
               <td><%=parcel.opaNumber %></td>
               <td><%=parcel.address %></td>
               <td><%=parcel.salesDate %></td>
               <td><%=parcel.currentBid %></td>
-             <% if(parcel.salesDate >= fiveMonths){ %>
+             <% if(datesRemaining > 150){ %>
                 <td>Deferred Risk</td>
-             <% } else if(parcel.salesDate >= threeMonths && parcel.salesDate <= fiveMonths){ %>
+             <% } else if(datesRemaining > 90){ %>
                 <td>Imminent Risk</td>
-             <% } else if(parcel.salesDate >= oneMonth && parcel.salesDate <= threeMonths){ %>
+             <% } else if(datesRemaining > 0){ %>
                 <td>Immediate Risk</td>
              <% } else { %>
-                <td>Immediate Risk</td>
-             <% } %>                
+                <td>Sale Date has passed</td>
+             <% } %>         
                 <td>
                   <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
                     <button type="submit" class="trackerBtn">Save</button>
                   </form>
                 </td>
             </tr>
-            <% }) %>
+          <% }) %>
           </tbody>
       </table>
     <% } %>
@@ -119,37 +156,31 @@
               <td></td>
             </tr>
           </tbody>
-          <% } function addMonthsUTC(isoString, months) {
-             const date = new Date(isoString);
-             const originalDay = date.getUTCDate();         
-
-             date.setUTCMonth(date.getUTCMonth() + months);         
-
-             if (date.getUTCDate() !== originalDay) {
-               date.setUTCDate(0);
-             }      
-
-             return date.toISOString();          
-          }%> 
+         <% }%>
           <tbody>
             <% savedParcels.forEach(({ParsedParcel: parcel}) => { 
-              let fiveMonths = addMonthsUTC(parcel.salesDate, 5) 
-              let threeMonths = addMonthsUTC(parcel.salesDate, 3)
-              let oneMonth = addMonthsUTC(parcel.salesDate, 1) %>
+              const today = new Date()
+              const saleDate = new Date(parcel.salesDate)
+
+              const timeDifference = saleDate - today
+
+              const datesRemaining = Math.ceil(timeDifference/(1000 * 60 * 60 * 24));
+            
+              %>
             <tr>
-              <td><%=parcel.opaNumber %></td>
+            <td><%=parcel.opaNumber %></td>
               <td><%=parcel.address %></td>
               <td><%=parcel.salesDate %></td>
               <td><%=parcel.currentBid %></td>
-             <% if(parcel.salesDate >= fiveMonths){ %>
+             <% if(datesRemaining > 150){ %>
                 <td>Deferred Risk</td>
-             <% } else if(parcel.salesDate >= threeMonths && parcel.salesDate <= fiveMonths){ %>
+             <% } else if(datesRemaining > 90){ %>
                 <td>Imminent Risk</td>
-             <% } else if(parcel.salesDate >= oneMonth && parcel.salesDate <= threeMonths){ %>
+             <% } else if(datesRemaining > 0) { %>
                 <td>Immediate Risk</td>
              <% } else { %>
-                <td>Immediate Risk</td>
-             <% } %>                
+                <td>Sale Date has passed</td>
+             <% } %>              
                 <td>
                   <form action="/parcel/addParcelToTracker/<%=parcel._id%>" method="POST">
                     <button type="submit" class="trackerBtn">Remove</button>
@@ -158,8 +189,8 @@
             </tr>
             <% }) %>
           </tbody>
+          <% } %>
       </table>
-    <% } %>
   </section>
 
 </section>

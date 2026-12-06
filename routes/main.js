@@ -24,7 +24,7 @@ router.get("/profile", ensureAuth, parcelsController.getProfile)
 // router.get("/parcel", parcelsController.getParcel); 
 
 //Keeping for now 
-router.get("/feed", ensureAuth, postsController.getFeed); // means can only see feed if logged in!
+router.get("/community", ensureAuth, postsController.getCommunity); // means can only see feed if logged in!
 
 //Logout 
 router.get("/logout", authController.logout);
