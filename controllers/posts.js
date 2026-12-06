@@ -12,7 +12,7 @@ module.exports = {
   //     res.redirect("/");
   //   }
   // },
-  getCommunity: async (req, res) => {
+  getCommunityFeed: async (req, res) => {
     try {
       const posts = await Post.find().sort({ createdAt: "desc" }).lean(); //we'll find all posts and sort them by time they were created at in descending order; got to our db, find posts collection, sort ALL posts, pass it to the ejs 
       res.render("community.ejs", { posts: posts }); //we'll pass it into the ejs and call it 'posts'
