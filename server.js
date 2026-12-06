@@ -7,7 +7,7 @@ const mongoose = require("mongoose");
 const passport = require("passport");
 const session = require("express-session");
 const MongoStore = require("connect-mongo")(session);
-const methodOverride = require("method-override"); //this helps us change form methods to put!
+const methodOverride = require("method-override"); //this helps us change form methods!
 const flash = require("express-flash");
 const logger = require("morgan");
 
