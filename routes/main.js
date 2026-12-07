@@ -4,6 +4,7 @@ const authController = require("../controllers/auth");
 const homeController = require("../controllers/home");
 const postsController = require("../controllers/posts");
 const parcelsController = require("../controllers/parcels") //PARCELS CONTROLLER ATIONS 
+const resourcesController = require("../controllers/resources")
 
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
@@ -20,8 +21,11 @@ router.post("/", authController.postLogin);
 router.get("/signup", authController.getSignup);
 router.post("/signup", authController.postSignup);
 
-//Getting profile
+//Getting profile.ejs
 router.get("/profile", ensureAuth, parcelsController.getProfile)
+
+//getting resources.ejs
+// router.get("/resources", resourcesController.getResourcePage)
 
 //finding parcel from Mongodb
 // router.get("/parcel", parcelsController.getParcel); 

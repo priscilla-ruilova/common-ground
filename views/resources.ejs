@@ -1,1 +1,56 @@
 <%- include('partials/header') -%>
+<h1>Resource Map</h1>
+<p>Add a resource that suuports this community and view what other users have shared in the map below.</p>
+<h2>Add a resource</h2>
+<form action="/resources" method="POST">
+      <section class="leftSide">
+          <label for="name">Resource name:</label>
+              <input type="text" placeholder="compost site" name="name" required>
+          <label for="resourceType">Resource Type:</label>
+          <select name="resourceType" id="resourceType" required>
+              <option value="physical">physical</option>
+              <option value="financial">financial</option>
+              <option value="educational">educational</option>
+              <option value="community-based">community-based</option>
+              <option value="legal">legal</option>             
+              <option value="other">other</option>
+          </select>
+      </section>
+      <section class="rightSide">
+        <label for="address">Address:</label>
+            <input type= "text" placeholder= "123 Main St" name="address" required>
+        <label for="phoneNumber">Phone Number:</label>
+            <input type="text" placeholder="123-456-7890" name="phoneNumber"> 
+        <label for="websiteLink">Website Link:</label>
+            <input type="url" name="websiteLink" placeholde="https://example.com">
+       <button class="btnResource" type="submit">Submit</button>
+     </section>
+    </form>
+    <!-- printing simple resources and including delete functionality -->
+    <h2>Community Resources</h2>
+     <!-- The map! -->
+    <div id="map"></div>
+    <ul>
+        <% resources.forEach(resource => { %>
+        <li class="resourceList">
+            <h3><%= resource.name %></h3>
+            <p><%= resource.resourceType %></p>
+            <p><%= resource.websiteLink %></p>
+
+            <!-- adding editing ability here. Using <details> to be able to toggle the editing window -->
+            <!-- <details></details> -->
+
+            <form action="/resources/<%= resource._id %>?_method=DELETE"
+                method="POST">
+                <button type="submit" class="deleteBtn">Delete</button>
+            </form>
+        </li>
+        <% }) %>
+    </ul>
+</form>
+<script src="/map.js"></script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=<%= mapApiKey %>&loading=async&callback=initMap">
+</script>
+
+
+<%- include('partials/footer') -%>

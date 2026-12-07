@@ -725,6 +725,7 @@ ABOUT PAGE
     display: block;
     text-align: center;
 }
+/* From here to the end of this About section is code from https://freefrontend.com/css-card-layouts/#Blog-Posts-Card-Layout-HTML-CSS-2-l reformatted to suit my website needs */
 
 :root {
   --color: #1C3B2B;
@@ -866,4 +867,16 @@ a {
   .card {
     max-width: calc(100vw - 4rem);
   }
+}
+/* 
+=================================================================================================================
+RESOURCES PAGE
+=================================================================================================================
+*/
+
+#map{
+    width: 100%;
+    height: 480px;
+    background-color:#1B4332;
+    margin: 1rem 0;
 }
