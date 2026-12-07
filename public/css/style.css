@@ -595,7 +595,9 @@ ABOUT PAGE
 .pageContainer{
     display: flex;
     flex-direction: row;
+    gap: 1rem;
 }
+/* Left side of page */
 .main-container{
     display: flex;
     justify-content: flex-start;
@@ -609,7 +611,11 @@ ABOUT PAGE
     display: flex;
     flex-direction: column;
     flex: 2;
-    border: 1px solid #1B4332;
+    /* border: 1px solid #1B4332; */
+}
+.aboutUs p{
+    max-width: 80%;
+    margin: auto;
 }
 .title-about h1{
     font-family: "Merriweather", Arial, Helvetica, sans-serif;
@@ -631,10 +637,14 @@ ABOUT PAGE
     font-size: 1.5rem;
     color: #1B4332;
 }
+.title-about p{
+    padding-top: 2rem;
+}
 .signUpContainer{
     display: flex;
     justify-content: flex-end;
 }
+/* signup */
 .signUpBox{
   position: relative;
   display: flex;
@@ -648,7 +658,6 @@ ABOUT PAGE
   /* Googled the below line of code */
   transition: transform 0.2s ease, box-shadow 0.2s ease; 
 }
-
 /* Googled the below section of code */
 .signUpBox:is(:hover,:focus){
   transform: translateY(-2px);
@@ -668,4 +677,193 @@ ABOUT PAGE
     font-weight: bold;
     font-size: 20px;
     text-decoration: none;
+}
+/* about the app section */
+.aboutUs{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+.aboutUs h2{
+    font-family: "Merriweather", Arial, Helvetica, sans-serif;
+    font-size: 1.8rem;
+    color:#1B4332
+}
+.aboutUs p{
+    font-size: 1.125rem;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+}
+.aboutUs h3{
+    font-size: 1.25rem;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+}
+.aboutUs ul{
+    list-style-type: none;
+    text-align: left;
+}
+.aboutSubtitle {
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  border-radius: 3px;
+  /* picks up the status colour - googled this*/
+  border: 2px solid currentColor;      
+  background-color: white;
+  font-weight: bold;
+   /* keeps "Immediate Risk"etc on one line */
+  white-space: nowrap;                
+}
+.aboutTitle{
+    font-family: "Merriweather", Arial, Helvetica, sans-serif;
+    font-size: 1.125rem;
+    color:#1B4332;
+    font-weight: 700;
+    display: block;
+}
+.aboutDescription{
+    display: block;
+    text-align: center;
+}
+
+:root {
+  --color: #1C3B2B;
+  --transition-time: 0.5s;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+.cards-wrapper {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  grid-gap: 4rem;
+  padding: 4rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.card {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  --bg-filter-opacity: 0.5;
+  background-color:#FBF9F4;
+  min-height: 10em;
+  width: 100%;
+  font-size: 1.5em;
+  color: #2b2b2b;
+  border-radius: 1em;
+  padding: 1em;
+  /*margin: 2em;*/
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 5em -1em black;
+  transition: all var(--transition-time);
+  position: relative;
+  overflow: hidden;
+  border: 10px solid #799283;
+  text-decoration: none;
+}
+.card div p{
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+}
+.card:hover {
+  transform: rotate(0);
+}
+
+.card h1 {
+  margin: 0;
+  font-size: 1.5em;
+  line-height: 1.2em;
+}
+
+.card p {
+  font-size: 0.75em;
+  font-family: 'Open Sans';
+  margin-top: 0.5em;
+  line-height: 2em;
+}
+
+.card .tags {
+  display: flex;
+}
+
+.card .tags .tag {
+  font-size: 0.75em;
+  background-color:#799283;
+  border-radius: 0.3rem;
+  padding: 0 0.5em;
+  margin-right: 0.5em;
+  line-height: 1.5em;
+  transition: all var(--transition-time);
+}
+
+.card:hover .tags .tag {
+  background: var(--color);
+  color: white;
+}
+
+.card:before, .card:after {
+  content: '';
+  transform: scale(0);
+  transform-origin: top left;
+  border-radius: 50%;
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  z-index: -5;
+  transition: all var(--transition-time);
+  transition-timing-function: ease-in-out;
+}
+
+.card:before {
+  background: #ddd;
+  width: 250%;
+  height: 250%;
+}
+
+.card:after {
+  background-color:rgb(225, 234, 224);
+  width: 200%;
+  height: 200%;
+}
+
+.card:hover {
+  color: var(--color);
+}
+
+.card:hover:before, .card:hover:after {
+  transform: scale(1);
+}
+
+.card-grid-space .num {
+  font-size: 3em;
+  margin-bottom: 1.2rem;
+  margin-left: 1rem;
+}
+
+/* MEDIA QUERIES */
+@media screen and (max-width: 900px) {
+  .card-grid-space .num {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .cards-wrapper {
+    padding: 4rem 2rem;
+  }
+  .card {
+    max-width: calc(100vw - 4rem);
+  }
 }
