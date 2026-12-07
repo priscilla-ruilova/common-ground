@@ -1,13 +1,14 @@
 <%- include('partials/header') -%>
-<h1>Resource Map</h1>
-<p>Add a resource that suuports this community and view what other users have shared in the map below.</p>
-<h2>Add a resource</h2>
-<form action="/resources" method="POST">
-      <section class="leftSide">
-          <label for="name">Resource name:</label>
-              <input type="text" placeholder="compost site" name="name" required>
-          <label for="resourceType">Resource Type:</label>
-          <select name="resourceType" id="resourceType" required>
+<h1 class="headingResource">Resource Map</h1>
+<p>Add a resource that suports this community and view what other users have shared in the map below. Navigate to the bottom to delete your past resource additions.</p>
+<h2 class="subheadingResource">Add a resource</h2>
+<section class="formsGalore">
+    <form class ="formResources" action="/resources" method="POST">
+      <section class="firstCol">
+          <label class="form-label" for="name">Resource name:</label>
+              <input class= "form-input" type="text" placeholder="compost site" name="name" required>
+          <label class="form-label" for="resourceType">Resource Type:</label>
+          <select class= "form-input" name="resourceType" id="resourceType" required>
               <option value="physical">physical</option>
               <option value="financial">financial</option>
               <option value="educational">educational</option>
@@ -16,20 +17,24 @@
               <option value="other">other</option>
           </select>
       </section>
-      <section class="rightSide">
-        <label for="address">Address:</label>
-            <input type= "text" placeholder= "123 Main St" name="address" required>
-        <label for="phoneNumber">Phone Number:</label>
-            <input type="text" placeholder="123-456-7890" name="phoneNumber"> 
-        <label for="websiteLink">Website Link:</label>
-            <input type="url" name="websiteLink" placeholde="https://example.com">
-       <button class="btnResource" type="submit">Submit</button>
+      <section class="secondCol">
+        <label class="form-label" for="address">Address:</label>
+            <input class="form-input" type= "text" placeholder= "123 Main St" name="address" required>
+        <label class="form-label" for="phoneNumber">Phone Number:</label>
+            <input class="form-input" type="text" placeholder="123-456-7890" name="phoneNumber"> 
+      </section>
+      <section class="thirdCol">
+        <label class="form-label" for="websiteLink">Website Link:</label>
+            <input class="form-input" type="url" name="websiteLink" placeholder="https://example.com">
+        <button class="resourceBtn" type="submit">Submit</button>
      </section>
     </form>
+</section>
     <!-- printing simple resources and including delete functionality -->
-    <h2>Community Resources</h2>
+    <h2 class="subheadingResource">Community Resources</h2>
      <!-- The map! -->
     <div id="map"></div>
+    <h2 class="subheadingResource">Your Saved Resources</h2>
     <ul>
         <% resources.forEach(resource => { %>
         <li class="resourceList">
