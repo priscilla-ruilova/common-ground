@@ -15,7 +15,7 @@ async function initMap() {
         const map = new GoogleMap(document.getElementById("map"), {
             center: { lat: 39.9526, lng: -75.1652 },
             zoom: 10,
-            mapId: "DEMO_MAP_ID",
+            mapId: "MAP_API_KEY",
 });
 
    
