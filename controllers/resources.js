@@ -99,7 +99,7 @@ module.exports = {
             _id: req.params.id,
             user: req.user.id
         }); 
-        if(!deleted) return res.status(404).redirect("/resources");
+        if(!deleted) return res.status(404).send("Resource not found.");
           // Delete post from db
         console.log("Successfully deleted Resource");
         res.redirect("/resources");

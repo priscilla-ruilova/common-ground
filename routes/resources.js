@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const resourcesController = require("../controllers/resources");
-const { ensureAuth, ensureGuest } = require("../middleware/auth");
+const { ensureAuth } = require("../middleware/auth");
 
 //Post Routes - simplified for now
 router.get("/", resourcesController.getResourcePage)

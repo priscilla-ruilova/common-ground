@@ -789,7 +789,7 @@ a {
 
 .card p {
   font-size: 0.75em;
-  font-family: 'Open Sans';
+  font-family: 'Inter' Arial, Helvetica, sans-serif;
   margin-top: 0.5em;
   line-height: 2em;
 }
@@ -875,13 +875,16 @@ RESOURCES PAGE
 */
 .headingResource{
     margin: 2rem;
-    color:#1C3B2B
+    color:#1C3B2B;
+    font-size: 2rem;
 }
-.headingResource, p{
+p{
     margin: 2rem;
     width: 50%;
+    font-size: 1.25rem;
 }
 .subheadingResource{
+    text-align: center;
     margin: 2rem;
     color:#1C3B2B
 }
@@ -889,7 +892,7 @@ RESOURCES PAGE
     border: 3px solid #1C3B2B; 
     text-align: left;
     width: 90%;
-    max-width: 700px;
+    max-width: 900px;
     margin: 1.5rem auto; 
     font-size: 1.2rem;
     padding: 0.6rem;
@@ -910,7 +913,7 @@ RESOURCES PAGE
 .form-input {
     font-family: 'Inter', sans-serif;
     color: #333;
-    font-size: 18px;
+    font-size: 1.124rem;
     width: 100%;
     height: fit-content; 
     border: 1px solid #1C3B2B;
@@ -950,7 +953,7 @@ RESOURCES PAGE
     cursor: pointer;
 }
 .oneList{
-  text-decoration: none;
+    text-decoration: none;
 }
 #map{
     width: 100%;
@@ -958,6 +961,147 @@ RESOURCES PAGE
     background-color:#1B4332;
     margin: 1rem 0;
 }
+ul{
+    column-count: 2;
+    column-gap: 2rem;
+    padding: 0 2rem;
+    margin: 0 auto;
+}
 .resourceList{
-    border: 1px solid #1B4332
+ list-style-type: none;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    background-color: #FBF9F4;
+    color: #2b2b2b;
+    width: 100%;
+    min-height: 10em;
+    box-sizing: border-box;
+    border: 5px solid #799283;
+    border-radius: 0.2rem;
+    padding: 1.5em;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
+    break-inside: avoid;
+    position: relative;
+}
+.resourceList:hover {
+    transform: translateY(-8px) scale(1.02);
+    background-color: #E1EAE0;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.20);
+    border-color: #1C3B2B;
+}
+@media screen and (max-width: 700px) {
+    ul {
+        column-count: 1;
+        padding: 0 1rem;
+    }
+}
+.resourceSectionOne{
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    
+}
+.resourceSectionTwo{
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+}
+.resourceSectionThree{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin: 0;
+}
+.resourceSectionThree p{
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
+#resourceTypeSpan{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #030100;
+    background: #e5e5e6;
+    border: 1px solid #b3afae;
+}
+.span-physical{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #b42318;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+}
+.span-financial{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0d7719;
+    background: #c6ddba;
+    border: 1px solid #cafee1;
+}
+.span-educational{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #c26a05;
+    background: #f1d3b0;
+    border: 1px solid #ece9cc;
+}
+.span-community{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #3a0d7a;
+    background: #ac91d9;
+    border: 1px solid #e8daf3;
+}
+.span-legal{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #08217c;
+    background: #82b0db;
+    border: 1px solid #f4f7f8;
+}
+.span-other{
+    align-self: flex-start; 
+    margin-left: 1rem;
+    padding: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #030100;
+    background: #e5e5e6;
+    border: 1px solid #b3afae;
+}
+.deleteBtn{
+    margin-top: 3.2rem;
+    margin-bottom: 2em;
+    display:block;
+    width:100%;
+    background-color: #1C3B2B;
+    color: white;
+    border:none;
+    padding: .6em;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 1.1em;
+    border-radius: 3px;
+    cursor: pointer;
 }

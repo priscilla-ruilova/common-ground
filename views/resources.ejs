@@ -32,27 +32,47 @@
 </section>
     <!-- printing simple resources and including delete functionality -->
     <h2 class="subheadingResource">Community Resources</h2>
+
      <!-- The map! -->
     <div id="map"></div>
-    <h2 class="subheadingResource">Your Saved Resources</h2>
-    <ul>
+
+    
+    <h2 class="subheadingResource">Community Saved Resources</h2>
+    <ul class="">
         <% resources.forEach(resource => { %>
         <li class="resourceList">
-            <h3><%= resource.name %></h3>
-            <p><%= resource.resourceType %></p>
-            <p><%= resource.websiteLink %></p>
+            <section class="resourceSectionOne">
+               <h3><%= resource.name %></h3><span id="resourceTypeSpan"><%= resource.resourceType %></span>
+            </section>
+            <section class="resourceSectionTwo">
+                <p><%= resource.address %></p>
+                <% if(resource.phoneNumber) { %>
+                    <p><%= resource.phoneNumber %></p>
+                <% } %>
+            </section>
+            <section class="resourceSectionThree"> 
+                <% if(resource.websiteLink) { %>   
+                    <p><%= resource.websiteLink %></p>
+                <% } %>
+            </section>
+            
+
 
             <!-- adding editing ability here. Using <details> to be able to toggle the editing window -->
-            <!-- <details></details> -->
+            <!-- <details>
 
-            <form action="/resources/<%= resource._id %>?_method=DELETE"
+            </details> -->
+            <% if (user && resource.user && resource.user.toString() === user._id.toString()) { %>
+            <section class="resourceSectionFour">
+                <form action="/resources/<%= resource._id %>?_method=DELETE"
                 method="POST">
-                <button type="submit" class="deleteBtn">Delete</button>
-            </form>
+                    <button type="submit" class="deleteBtn">Delete</button>
+                </form>
+            </section>
+            <% } %>
         </li>
-        <% }) %>
+    <% }) %>
     </ul>
-</form>
 <script src="/map.js"></script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=<%= mapApiKey %>&loading=async&callback=initMap">
 </script>
