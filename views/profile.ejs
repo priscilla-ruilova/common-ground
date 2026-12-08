@@ -75,13 +75,13 @@
               
               let riskLabel, riskClass;
               if (daysRemaining === null || Number.isNaN(daysRemaining)) {
-                 riskLabel = "No sale date";     riskClass = "status-unknown";
+                 riskLabel = "No sale date"; riskClass = "status-unknown";
                } else if (daysRemaining > 150) {
-                 riskLabel = "Deferred Risk";    riskClass = "status-deferred";
+                 riskLabel = "Deferred Risk"; riskClass = "status-deferred";
                } else if (daysRemaining > 90) {
-                 riskLabel = "Imminent Risk";    riskClass = "status-imminent";
+                 riskLabel = "Imminent Risk"; riskClass = "status-imminent";
                } else if (daysRemaining > 0) {
-                 riskLabel = "Immediate Risk";   riskClass = "status-immediate";
+                 riskLabel = "Immediate Risk"; riskClass = "status-immediate";
                } else {
                  riskLabel = "Sale date has passed"; riskClass = "status-passed";
                }

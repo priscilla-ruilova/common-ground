@@ -1,6 +1,11 @@
 <%- include('partials/header') -%>
 <h1 class="headingResource">Resource Map</h1>
-<p>Add a resource that suports this community and view what other users have shared in the map below. Navigate to the bottom to delete your past resource additions.</p>
+<% if (!user) { %>
+    <p class="p-not-user">View resources that users have shared below. To add a resource, <a href="/signup">sign up.</a></p>
+
+<% } %>
+<% if (user && resource.user && resource.user.toString() === user._id.toString()) { %>
+<p class="p-resources">Add a resource that suports this community and view what other users have shared in the map below. Navigate to the bottom to delete your past resource additions.</p>
 <h2 class="subheadingResource">Add a resource</h2>
 <section class="formsGalore">
     <form class ="formResources" action="/resources" method="POST">
@@ -30,6 +35,7 @@
      </section>
     </form>
 </section>
+<% } %>
     <!-- printing simple resources and including delete functionality -->
     <h2 class="subheadingResource">Community Resources</h2>
 
@@ -45,14 +51,14 @@
                <h3><%= resource.name %></h3><span class="resourceTypeSpan span-<%= resource.resourceType %>"><%= resource.resourceType %></span>
             </section>
             <section class="resourceSectionTwo">
-                <p><%= resource.address %></p>
+                <p class="p-resources"><%= resource.address %></p>
                 <% if(resource.phoneNumber) { %>
-                    <p><%= resource.phoneNumber %></p>
+                    <p class="p-resources"><%= resource.phoneNumber %></p>
                 <% } %>
             </section>
             <section class="resourceSectionThree"> 
                 <% if(resource.websiteLink) { %>   
-                    <p><%= resource.websiteLink %></p>
+                    <p class="p-resources"><%= resource.websiteLink %></p>
                 <% } %>
             </section>
             

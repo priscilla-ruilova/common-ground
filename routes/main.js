@@ -6,7 +6,7 @@ const postsController = require("../controllers/posts");
 const parcelsController = require("../controllers/parcels") //PARCELS CONTROLLER ATIONS 
 const resourcesController = require("../controllers/resources")
 
-const { ensureAuth, ensureGuest } = require("../middleware/auth");
+const { ensureAuth } = require("../middleware/auth");
 
 //Index or landing page 
 router.get("/", homeController.getIndex);

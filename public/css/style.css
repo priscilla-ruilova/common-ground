@@ -632,7 +632,7 @@ ABOUT PAGE
     /* border: 1px solid #1B4332; */
 }
 .aboutUs p{
-    max-width: 80%;
+    max-width: 100%;
     margin: auto;
 }
 .title-about h1{
@@ -654,9 +654,11 @@ ABOUT PAGE
     font-family: "Inter", Arial, Helvetica, sans-serif;
     font-size: 1.5rem;
     color: #1B4332;
+    text-align: center;
 }
 .title-about p{
     padding-top: 2rem;
+    width: 100%
 }
 .signUpContainer{
     display: flex;
@@ -706,12 +708,13 @@ ABOUT PAGE
 }
 .aboutUs h2{
     font-family: "Merriweather", Arial, Helvetica, sans-serif;
-    font-size: 1.8rem;
+    font-size: 2rem;
     color:#1B4332
 }
 .aboutUs p{
     font-size: 1.125rem;
     font-family: "Inter", Arial, Helvetica, sans-serif;
+    width: 80%;
 }
 .aboutUs h3{
     font-size: 1.25rem;
@@ -766,7 +769,7 @@ a {
   grid-gap: 4rem;
   padding: 4rem;
   margin: 0 auto;
-  width: 100%;
+  width: 80%;
   max-width: 100%;
   box-sizing: border-box;
 }
@@ -785,7 +788,7 @@ a {
   align-items: flex-end;
   background-size: cover;
   background-position: center;
-  box-shadow: 0 0 5em -1em black;
+  box-shadow: 0 0 3em -1em black;
   transition: all var(--transition-time);
   position: relative;
   overflow: hidden;
@@ -801,7 +804,7 @@ a {
 
 .card h1 {
   margin: 0;
-  font-size: 1.5em;
+  font-size: 1.1em;
   line-height: 1.2em;
 }
 
@@ -896,10 +899,14 @@ RESOURCES PAGE
     color:#1C3B2B;
     font-size: 2rem;
 }
-p{
+.p-resources{
     margin: 2rem;
     width: 50%;
     font-size: 1.25rem;
+}
+.p-not-user{
+    width: 100%;
+    margin: 2rem
 }
 .subheadingResource{
     text-align: center;
