@@ -42,7 +42,7 @@
         <% resources.forEach(resource => { %>
         <li class="resourceList">
             <section class="resourceSectionOne">
-               <h3><%= resource.name %></h3><span id="resourceTypeSpan"><%= resource.resourceType %></span>
+               <h3><%= resource.name %></h3><span class="resourceTypeSpan span-<%= resource.resourceType %>"><%= resource.resourceType %></span>
             </section>
             <section class="resourceSectionTwo">
                 <p><%= resource.address %></p>

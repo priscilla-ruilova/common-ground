@@ -225,7 +225,9 @@ HOMEPAGE (INDEX)
     font-size: 1.2rem;
 }
 /* The following "form label show after input" code is from FreeFrontEnd https://freefrontend.com/css-input-text/#form-label-show-after-input-text-only-css-l*/
-
+.login-info{
+    width: 80%;
+}
 .form-label {
     color: #1B4332;
     font-family: 'Inter', sans-serif;
@@ -253,7 +255,7 @@ HOMEPAGE (INDEX)
     margin-top: 1.2em;
     margin-bottom: 2em;
     display:block;
-    width:100%;
+    width:80%;
     background-color: #1C3B2B;
     color: white;
     border:none;
@@ -378,28 +380,28 @@ strong{
     justify-content: flex-end;
 }
 .communityLinkBox{
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  max-width: 360px;
-  padding: 1.25rem;
-  color: white;
-  background-color:#1C3B2B;
-  border-radius: 3px;
-  /* Googled the below line of code */
-  transition: transform 0.2s ease, box-shadow 0.2s ease; 
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 360px;
+    padding: 1.25rem;
+    color: white;
+    background-color:#1C3B2B;
+    border-radius: 3px;
+    /* Googled the below line of code */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
 }
 
 /* Googled the below section of code */
 .communityLinkBox:is(:hover,:focus){
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 .communityLinkBox::after {
-  content: "";
-  position: absolute;
-  inset: 0; /* Shortcut for top: 0; right: 0; bottom: 0; left: 0; */
+    content: "";
+    position: absolute;
+    inset: 0; /* Shortcut for top: 0; right: 0; bottom: 0; left: 0; */
 }
 .communityLink{
     position: relative;
@@ -420,6 +422,22 @@ strong{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+}
+.login-credentials{
+    border:2px solid #1B4332;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+}
+.login-credentials p{
+    margin: 0.8rem;   
+}
+.login-credentials:nth-child(1){
+    display: flex;
+    align-items: center;
+}
+.parcelSearchIntro p{
+    width: 90%;
 }
 .landSecurityTracker{
     display: flex;
@@ -464,22 +482,22 @@ strong{
     border-bottom: 0.3rem solid transparent;
 }
 .trackerBtn{
-/* margin-top: 1.2em;
-  margin-bottom: 2em; */
-  width: 90%; /*almsot full width for easy tapping on mobile */
-  max-width: 600px;
-  text-align: center;
-  background-color: #1C3B2B;
-  margin: 1.5rem 2rem; 
-  display: block;
-  color: white;
-  border: none;
-  padding: 0.85em 1.5em; /* Googled this. It's easier to click on mobile */
-  text-transform: uppercase;
-  font-weight: 600;
-  font-size: 1.1rem;
-  border-radius: 4px;
-  cursor: pointer;
+    /* margin-top: 1.2em;
+    margin-bottom: 2em; */
+    width: 90%; /*almsot full width for easy tapping on mobile */
+    max-width: 600px;
+    text-align: center;
+    background-color: #1C3B2B;
+    margin: 1.5rem 2rem; 
+    display: block;
+    color: white;
+    border: none;
+    padding: 0.85em 1.5em; /* Googled this. It's easier to click on mobile */
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    cursor: pointer;
 }
 .parcelSearchBtns{
     display:flex;
@@ -1020,72 +1038,40 @@ ul{
     margin: 0;
     text-align: center;
 }
-#resourceTypeSpan{
+.resourceTypeSpan{
     align-self: flex-start; 
     margin-left: 1rem;
     padding: 0.75rem;
     font-size: 1.125rem;
     font-weight: 700;
-    color: #030100;
-    background: #e5e5e6;
-    border: 1px solid #b3afae;
 }
 .span-physical{
-    align-self: flex-start; 
-    margin-left: 1rem;
-    padding: 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 700;
     color: #b42318;
     background: #fef3f2;
     border: 1px solid #fecdca;
 }
 .span-financial{
-    align-self: flex-start; 
-    margin-left: 1rem;
-    padding: 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 700;
     color: #0d7719;
     background: #c6ddba;
     border: 1px solid #cafee1;
 }
 .span-educational{
-    align-self: flex-start; 
-    margin-left: 1rem;
-    padding: 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 700;
     color: #c26a05;
     background: #f1d3b0;
     border: 1px solid #ece9cc;
 }
-.span-community{
-    align-self: flex-start; 
-    margin-left: 1rem;
-    padding: 0.75rem;
-    font-size: 1.25rem;
+.span-community-based{
     font-weight: 700;
     color: #3a0d7a;
-    background: #ac91d9;
-    border: 1px solid #e8daf3;
+    background: #dcd6e4;
+    border: 1px solid #3a0d7a;
 }
 .span-legal{
-    align-self: flex-start; 
-    margin-left: 1rem;
-    padding: 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 700;
     color: #08217c;
-    background: #82b0db;
-    border: 1px solid #f4f7f8;
+    background: #c0d2e4;
+    border: 1px solid #08217c;
 }
 .span-other{
-    align-self: flex-start; 
-    margin-left: 1rem;
-    padding: 0.75rem;
-    font-size: 1.125rem;
-    font-weight: 700;
     color: #030100;
     background: #e5e5e6;
     border: 1px solid #b3afae;
