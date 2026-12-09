@@ -25,9 +25,13 @@
       </div>
       <nav class="header-navigation">
         <a href="/about">About</a>
+        <% if(user) { %>
         <a href="/profile">Profile</a>
+        <% } %> 
         <a href="/resources">Resources</a>
+        <% if(user) { %> 
         <a href="https://common-ground.discourse.group/">Community</a>
+        <% } %>
         <button>Menu</button>
       </nav>
     </div>

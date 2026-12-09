@@ -4,7 +4,8 @@
     <p class="p-not-user">View resources that users have shared below. To add a resource, <a href="/signup">sign up.</a></p>
 
 <% } %>
-<% if (user && resource.user && resource.user.toString() === user._id.toString()) { %>
+
+<% if (user) { %>
 <p class="p-resources">Add a resource that suports this community and view what other users have shared in the map below. Navigate to the bottom to delete your past resource additions.</p>
 <h2 class="subheadingResource">Add a resource</h2>
 <section class="formsGalore">
@@ -36,6 +37,7 @@
     </form>
 </section>
 <% } %>
+
     <!-- printing simple resources and including delete functionality -->
     <h2 class="subheadingResource">Community Resources</h2>
 
