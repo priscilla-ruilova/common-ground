@@ -11,6 +11,7 @@
 		var(--header-outer-height) - var(--header-inner-height)
 	);
 	--header-bg: #E2EAE0;
+    --footer-inner-height: 70px;
 }
 a:visited{
     color: inherit; /*SUPER COOL: this prevents text from turning color purple after click*/
@@ -187,15 +188,20 @@ HOMEPAGE (INDEX)
     width: 70%;
     margin-left: auto;
     margin-right: auto;
-    gap: 10rem;
+    gap: 5rem;
 }
 .title-left{
-    flex: 1;
+    /* flex: 1; */
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    justify-content: center;
 }
 .title-left h1{
     font-family: "Merriweather", Arial, Helvetica, sans-serif;
     font-size: 3.8rem;
     color: #1B4332;
+    text-align: center;
 }
 .title-left img{
     display: block;
@@ -210,12 +216,14 @@ HOMEPAGE (INDEX)
     font-family: "Inter", Arial, Helvetica, sans-serif;
     font-size: 1.5rem;
     color: #1B4332;
+    text-align: center;
 }
 .login-right{
     display: flex;
     flex-direction: column;
     justify-content: center;
-    flex: 1;
+    /* flex: 1; */
+    width: 40%;
 }
 .login-right h2{
     font-size: 2.3rem;
@@ -272,9 +280,12 @@ SIGN-UP PAGE
 =================================================================================================================
 */
 .signup-left{
-    flex: 1;
+    /* flex: 1; */
+    width: 50%;
 }
 .signup-left h1{
+    display: flex;
+    justify-content: center;
     font-family: "Merriweather", Arial, Helvetica, sans-serif;
     font-size: 2.5rem;
     color: #1B4332;
@@ -291,6 +302,7 @@ SIGN-UP PAGE
 }
 .signup-left span{
     display: block;
+    text-align: center;
     font-family: "Inter", Arial, Helvetica, sans-serif;
     font-size: 1.5rem;
     color: #1B4332;
@@ -299,7 +311,10 @@ SIGN-UP PAGE
     display: flex;
     flex-direction: column;
     justify-content: center;
-    flex: 2;
+    width: 50%;
+    /* flex: 2; */
+    margin-left: 4rem;
+    margin-right: 4rem;
 }
 .signup-right h2{
     font-size: 2.3rem;
@@ -313,7 +328,7 @@ SIGN-UP PAGE
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-around;
 }
 .form-label {
     color: #1B4332;
@@ -358,6 +373,7 @@ SIGN-UP PAGE
 PROFILE PAGE
 =================================================================================================================
 */
+
 strong{
     color: #1C3B2B;
     font-weight: bold;
@@ -416,7 +432,10 @@ strong{
 .profileContainer{
     display: flex;
     flex-direction: column;
-    margin: 1rem;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1rem;
 }
 .userLoginInfo{
     display: flex;
@@ -428,6 +447,7 @@ strong{
     border-radius: 3px;
     display: flex;
     flex-direction: row;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
 }
 .login-credentials p{
     margin: 0.8rem;   
@@ -1097,4 +1117,32 @@ ul{
     font-size: 1.1em;
     border-radius: 3px;
     cursor: pointer;
+}
+/* 
+=================================================================================================================
+FOOTER PAGE
+=================================================================================================================
+*/
+footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 0.8rem;
+    min-height: 3vw;
+	/* DID THIS SO YOU CAN SEE IT AUTOMATICALLY SCALE - SIMULATION RESPONSIVENESS */
+	/* RESIZE THE WINDOW AND THEN SCROLL VERITCALLY AGAIN */
+	background-size: cover;
+	background-position: center;
+	background-color: #E2EAE0;
+	bottom: 0;
+    color: rgb(24, 24, 27);
+    font-family: "Merriweather", Arial, Helvetica, sans-serif;
+    margin-top: 2rem;
+}
+footer a{
+    border-radius: 0.3rem;
+    padding: 0.3rem;
+    text-decoration: none;
+    background-color: rgb(221, 141, 92);
+    color: rgb(24, 24, 27)
 }
